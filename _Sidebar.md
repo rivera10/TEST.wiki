@@ -1,16 +1,11 @@
-# Table of contents
-* [General info](#General-info)
-* [Detailed description](#Detailed-description)  
-    * [Precheck run](#Precheck-run)  
-    * [Main Pipeline](#Main-pipeline)  
-* [Why use TransPi?](#Why-use-TransPi)  
-* [What TransPi uses for the analyses?](#What-TransPi-uses-for-the-analyses)  
-* [How to use TransPi](#How-to-use-TransPi)
+# Table of contents  
+* [Installing TransPi](#How-to-use-TransPi)
     * [Requirements](#Requirements)
     * [Downloading TransPi](#Downloading-TransPi)
     * [Installation and configuration](#Installation-and-configuration)
-    * [Running TransPi](#Running-TransPi)
+* [Running TransPi](#Running-TransPi)
+    * [Options](#Options)
+    * [Examples](#Options)
     * [Results](#Results)
-    * [Other parameters](#Other-parameters)
-* [Extra notes](#Extra-notes)
-* [Future work](#Future-work)
+    * [Additional parameters](#Additional-parameters)
+
