@@ -1,11 +1,11 @@
 # Table of contents  
-* [Installing TransPi](#How-to-use-TransPi)
+* [Installing TransPi](#Installing-TransPi)
     * [Requirements](#Requirements)
     * [Downloading TransPi](#Downloading-TransPi)
     * [Installation and configuration](#Installation-and-configuration)
 * [Running TransPi](#Running-TransPi)
-    * [Options](#Options)
-    * [Examples](#Options)
+    * [Running --all](#Running --all)
     * [Results](#Results)
-    * [Additional parameters](#Additional-parameters)
+    * [TransPi (individual analyses)](#TransPi-(individual-analyses))
+    * [Additional options](#Additional-options)
 
