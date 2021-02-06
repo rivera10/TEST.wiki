@@ -42,7 +42,7 @@ bash precheck_TransPi.sh /home/ubuntu/TransPi
 ```  
 
 **NOTE:**   
-> > This process may take a while depending on the options you select. Step that takes longer is downloading (if desired) the entire metazoan proteins from UniProt (6Gb). Other processes and databases are relatively fast depending on internet connection.   
+> - This process may take a while depending on the options you select. Step that takes longer is downloading (if desired) the entire metazoan proteins from UniProt (6Gb). Other processes and databases are relatively fast depending on internet connection.   
    
 ## Running TransPi
 
@@ -68,36 +68,33 @@ Arguments explanations:
 --rd_len_cutof       read length cutoff  
 ```
 
-**NOTES**  
-> > 1- If you combined multiple libraries of the same individual to create a reference transcriptome, which will be later use in downstream analyses (e.g. Differential Expression), make sure the kmer list is based on the length for the shortest read library and the read cutoff based on the longest read length.  
+**NOTE**  
+> - If you combined multiple libraries of the same individual to create a reference transcriptome, which will be later use in downstream analyses (e.g. Differential Expression), make sure the kmer list is based on the length for the shortest read library and the read cutoff based on the longest read length.  
 
-> > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example: Combining reads of 100bp with 125bp  
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example: Combining reads of 100bp with 125bp  
 
 ## Results  
 After a successful run of TransPi all the results are save in a directory called `results`. This directory divided into multiple directories for each major step of the pipeline.
 ```
-- assemblies = all individual assemblies
-- busco3 = busco V3 results
-- busco4 = busco V4 results
-- evigene = non-redundant final assemblies (ends with name `.combined.okay.fa`)
-- fastqc = fastqc html files
-- figures = figures created by TransPi (BUSCO comparison, Annotation, GO, etc)
-- filter = html files generated from filter step
-- pipeline_info = nextflow report, trace file and others
-- stats = some basic stats from all steps of TransPi
-- transdecoder = transdecoder results
-- trinotate = annotation results
-- versions.txt = file with all versionts of the tools used by TransPi  
+- assemblies      all individual assemblies
+- busco3          busco V3 results
+- busco4          busco V4 results
+- evigene         non-redundant final assemblies (ends with name `.combined.okay.fa`)
+- fastqc          fastqc html files
+- figures         figures created by TransPi (BUSCO comparison, Annotation, GO, etc)
+- filter          html files generated from filter step
+- pipeline_info   nextflow report, trace file and others
+- stats           some basic stats from all steps of TransPi
+- transdecoder    transdecoder results
+- trinotate       annotation results
+- versions.txt    file with all versions of the tools used by TransPi  
 ```
 
-
-Also a directory called `work` is also created. It containes all the nextflow working files. This can be removed after the pipeline is done since all important files are stored in the `results` directory.  
-
-
+Also a directory called `work` is also created. It contains all the nextflow working files. This can be removed after the pipeline is done since all important files are stored in the `results` directory.  
 
 ## TransPi (individual analyses)
 
-TransPi can run the analyses performed by the `--all` individually.   
+TransPi can also run the analyses performed by the `--all` individually.   
 
 ```
         --onlyAsm       Run only the Assemblies and EvidentialGene analysis
@@ -106,6 +103,50 @@ TransPi can run the analyses performed by the `--all` individually.
 
         --onlyAnn       Run only the Annotation analysis (starting from a final assembly)
 ```
+
+#### --onlyAsm
+Run only the Assemblies and EvidentialGene analysis.   
+
+Example for `--onlyAsm`:  
+```
+
+nextflow run TransPi.nf --onlyAsm -with-conda ~/anaconda3/envs/TransPi \
+     --reads '/home/rrivera/TransPi/reads/*_R[1,2].fastq.gz' \
+     --k 25,41,53 --max_rd_len 75 --rd_len_cutof 75
+
+```  
+
+**NOTE**
+> - Can take multiple samples at the same time.
+
+#### --onlyEvi  
+Run only the Evidential Gene analysis  
+
+Example for `--onlyEvi`:  
+```
+
+nextflow run TransPi.nf --onlyEvi -with-conda ~/anaconda3/envs/TransPi 
+
+
+``` 
+
+**NOTES**
+> - TransPi looks for a directory named `onlyEvi`. It expects one file per sample to perform the reduction. Thos file should have all the assemblies concatenated into one.   
+> - Can take multiple samples at the same time.
+
+
+#### --onlyAnn 
+Run only the Annotation analysis (starting from a final assembly)  
+
+Example for `--onlyAnn`:  
+```
+
+nextflow run TransPi.nf --onlyAnn -with-conda ~/anaconda3/envs/TransPi 
+
+
+``` 
+
+**NOTES**
 
 
 ## Additional options
