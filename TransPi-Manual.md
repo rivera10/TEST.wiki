@@ -97,11 +97,14 @@ Also a directory called `work` is also created. It contains all the nextflow wor
 TransPi can also run the analyses performed by the `--all` individually.   
 
 ```
-        --onlyAsm       Run only the Assemblies and EvidentialGene analysis
+    --onlyAsm       
+           Run only the Assemblies and EvidentialGene analysis
 
-        --onlyEvi       Run only the Evidential Gene analysis
+    --onlyEvi       
+           Run only the Evidential Gene analysis
 
-        --onlyAnn       Run only the Annotation analysis (starting from a final assembly)
+    --onlyAnn       
+           Run only the Annotation analysis (starting from a final assembly)
 ```
 
 #### --onlyAsm
@@ -156,13 +159,37 @@ nextflow run TransPi.nf --onlyAnn -with-conda ~/anaconda3/envs/TransPi
 There are other parameters that can be changed when executing TransPi.  
 
 ```
-    --outdir     name of output directory. Example: `--outdir Sponges_150`  
+    --outdir     
+        name of output directory. Example: `--outdir Sponges_150`  
+        Default "results"
 
-    -w or -work        name of working directory. Example: `-work Sponges_work`. Only one dash is needed for `-work` since it is a nextflow function.   
+    -w, -work        
+        name of working directory. Example: `-work Sponges_work`. Only one dash is needed for `-work` since it is a nextflow function.   
 
---allBuscos  
---rescueBusco  
---shortTransdecoder  
---outdir Results_DEV   
--w work_DEV  
+    --allBuscos  
+        Run BUSCO analysis in all assemblies
+
+    --rescueBusco  
+        Generate BUSCO distribution analysis
+
+    --shortTransdecoder 
+        Run Transdecoder without the homology searches 
+
+    --tracedir
+        Name for directory to save pipeline trace files
+        Default "pipeline_info"
+
+    --withSignalP
+        Include SignalP for the annotation. Needs manual installation. See CBS tools information below. 
+        Default "false"
+  
+    --withTMHMM
+        Include TMHMM for the annotation. Needs manual installation. See CBS tools information below. 
+        Default "false"
+
+    --withRnammer
+        Include Rnammer for the annotation. Needs manual installation. See CBS tools information below. 
+        Default "false"
+   
+
 ```
