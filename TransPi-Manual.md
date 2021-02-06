@@ -4,11 +4,7 @@
 
 - Data type: Paired-end reads   
 
-- Directory called `reads` with the compressed FASTQ files to analyze  
-
-    Create this directory before all other steps.   
-
-    Example: IndA_R1.fastq.gz, IndA_R2.fastq.gz
+    Example: `IndA_R1.fastq.gz`, `IndA_R2.fastq.gz`
 
     NOTES:  
     - Make sure reads end with `_R1.fastq.gz` and `_R2.fastq.gz`    
@@ -37,7 +33,7 @@ cd TransPi
 
 ## Installation and configuration
 
-1- After the requirements are satisfied you can run the precheck script. The precheck run needs a PATH as an argument for running and installing (locally) all the databases and programs the pipeline needs.   
+1- The precheck run needs a `PATH` as an argument for running and installing (locally) all the databases and programs the pipeline needs.   
 
 ```
 
@@ -46,7 +42,7 @@ bash precheck_TransPi.sh /home/ubuntu/TransPi
 ```  
 
 **NOTE:**   
-This process may take a while depending on the options you select. Step that takes longer is if you choose to download the entire metazoan proteins from UniProt (6Gb). Other processes and databases are relatively fast depending on internet connection.   
+This process may take a while depending on the options you select. Step that takes longer is downloading (if desired) the entire metazoan proteins from UniProt (6Gb). Other processes and databases are relatively fast depending on internet connection.   
 
 2- If the precheck run was successful all the programs and databases for running TransPi were installed (locally) in the specified PATH you ran the script. Proceed to modify the file `nextflow.config` for the kmer list to be used for your reads and your reads length.  
 
