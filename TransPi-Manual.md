@@ -10,7 +10,7 @@
     NOTES:  
     - Make sure reads end with `_R1.fastq.gz` and `_R2.fastq.gz`    
 
-    - Multiple individuals can be added to the same directory.  
+    - Multiple individuals can be run at the same time.  
 
 
 ### Downloading TransPi   
@@ -45,6 +45,7 @@ bash precheck_TransPi.sh /home/ubuntu/TransPi
 > - This process may take a while depending on the options you select. Step that takes longer is downloading (if desired) the entire metazoan proteins from UniProt (6Gb). Other processes and databases are relatively fast depending on internet connection.   
    
 # Running TransPi
+
 ### Full analysis example
 We recommend to run TransPi with the option `--all` where it will do the complete analysis, from raw reads filtering to annotation. Other options describe below.  
 
@@ -60,7 +61,7 @@ nextflow run TransPi.nf --all -with-conda ~/anaconda3/envs/TransPi \
 
 Arguments explanations:
 ```
---all                run the whole analysis  
+--all                run full TransPi analysis  
 -with-conda          conda installation from the precheck       
 --reads              specify the `PATH` of the paired-end reads  
 --k                  kmers list to use for the assemblies  
@@ -236,3 +237,120 @@ Other parameters:
         Default "25"
 
 ```
+
+# Extra information
+1- If an error occurs and you need to resume the pipeline just include the `-resume` option when calling the pipeline.  
+
+```
+
+./nextflow run TransPi.nf --all -with-conda ~/anaconda3/envs/TransPi -resume
+
+
+```   
+
+</br>  
+
+2- The `template.nextflow.config` file has different configurations for the each program of the pipeline (*e.g.* some with a lot of CPUs, others with a small amount of CPUs). You can modify this depending on the resources you have in your system.   
+
+Example:
+
+```
+
+process {
+    withLabel: big_cpus {
+        cpus='30'
+        memory='15 GB'
+    }
+
+
+```  
+
+In this case, all the processes using the label `big_cpus` will use 30 CPUs. If your system only has 20 please modify this values accordingly to avoid errors. 
+
+
+3- We are using [SLURM](https://slurm.schedmd.com/documentation.html) as our job manager in our server. If you do not need this specification or are running locally (or in a Virtual machine) just simply erase the following lines that are custom for our system.    
+
+```
+        executor='slurm'
+        clusterOptions='-p lemmium --qos=normal'
+```  
+Or comment the lines  
+```
+        //executor='slurm'
+        //clusterOptions='-p lemmium --qos=normal'
+```  
+
+However, if your system is using `SGE`, `PBS/Torque`, etc., change the `executor` part for the one use by your system.
+
+Example:
+```
+        executor='pbs'
+        clusterOptions='-p lemmium --qos=normal'
+
+```
+
+
+The line `clusterOptions` can be used to add any other option that you will usually use for your job submission.  
+
+Example of `SLURM`:
+
+```
+
+#SBATCH --get-user-env                                                                                                           
+#SBATCH --clusters=inter                                                                                                  
+#SBATCH --partition=teramem_inter                                                                                              
+#SBATCH --mail-user=user@mail.com                                                                                            
+#SBATCH --mail-type=ALL
+
+```
+Can be used like this:
+
+```
+
+clusterOptions='--get-user-env --clusters=inter --partition=teramem_inter --mail-user=user@mail.com --mail-type=ALL'
+
+
+```
+
+**NOTE**  
+Setting the correct CPUs and RAM of your system is important because `nextflow` will start as many jobs as possible if the resources are available. 
+
+Example:
+
+```
+
+process {
+    withLabel: big_cpus {
+        cpus='30'
+        memory='15 GB'
+    }
+
+
+```  
+If you are in a VM with 120 CPUs, `nextfow` will be able to start four processes with the label `big_cpus`.  
+
+</br>
+
+4- The precheck is designed to create a new `nextflow.config` every time is run with with the `PATH` to the databases. You can modify the values that do not need editing for your analysis on the `template.nextflow.config`. This way you avoid doing the same changes to the `nextflow.config` after the precheck run.
+
+Example: Modify the `template.nextflow.config` with your cluster info to avoid repeating these in the future.  
+
+</br>
+
+5- To avoid calling the pipeline using `./nextflow` you can modify the nextflow command like this `chmod 777 nextflow`. For running the pipeline you just need to use:  
+
+```
+
+nextflow run TransPi.nf
+
+```    
+
+6- To monitor your pipeline remotely without connecting to the server via ssh use [Nextflow Tower](https://tower.nf/login). Make an account with your email and follow their instructions. After this, you can now run the pipeline adding the `-with-tower` option. 
+
+```
+
+./nextflow run TransPi.nf --all -with-tower -with-conda ~/anaconda3/envs/TransPi  
+
+
+```
+
