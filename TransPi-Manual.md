@@ -45,7 +45,7 @@ bash precheck_TransPi.sh /home/ubuntu/TransPi
 > - This process may take a while depending on the options you select. Step that takes longer is downloading (if desired) the entire metazoan proteins from UniProt (6Gb). Other processes and databases are relatively fast depending on internet connection.   
    
 # Running TransPi
-###
+### Full analysis example
 We recommend to run TransPi with the option `--all` where it will do the complete analysis, from raw reads filtering to annotation. Other options describe below.  
 
 
