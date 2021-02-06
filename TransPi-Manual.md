@@ -1,4 +1,5 @@
-## Requirements   
+# Installing TransPi
+### Requirements   
 
 - System: Linux OS  
 
@@ -12,7 +13,7 @@
     - Multiple individuals can be added to the same directory.  
 
 
-## Downloading TransPi   
+### Downloading TransPi   
 
 1- Clone the repository   
 
@@ -30,8 +31,7 @@ cd TransPi
 
 ```  
 
-
-## Installation and configuration
+### Installation and configuration
 
 1- The precheck run needs a `PATH` as an argument for running and installing (locally) all the databases and programs the pipeline needs.   
 
@@ -44,8 +44,8 @@ bash precheck_TransPi.sh /home/ubuntu/TransPi
 **NOTE:**   
 > - This process may take a while depending on the options you select. Step that takes longer is downloading (if desired) the entire metazoan proteins from UniProt (6Gb). Other processes and databases are relatively fast depending on internet connection.   
    
-## Running TransPi
-
+# Running TransPi
+###
 We recommend to run TransPi with the option `--all` where it will do the complete analysis, from raw reads filtering to annotation. Other options describe below.  
 
 
@@ -73,7 +73,7 @@ Arguments explanations:
 
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example: Combining reads of 100bp with 125bp  
 
-## Results  
+### Results  
 After a successful run of TransPi all the results are save in a directory called `results`. This directory divided into multiple directories for each major step of the pipeline.
 ```
 - assemblies      all individual assemblies
@@ -92,7 +92,7 @@ After a successful run of TransPi all the results are save in a directory called
 
 Also a directory called `work` is also created. It contains all the nextflow working files. This can be removed after the pipeline is done since all important files are stored in the `results` directory.  
 
-## TransPi (individual analyses)
+### Individual steps
 
 TransPi can also run the analyses performed by the `--all` individually.   
 
@@ -154,7 +154,7 @@ nextflow run TransPi.nf --onlyAnn -with-conda ~/anaconda3/envs/TransPi
 > - Can take multiple samples at the same time.
 
 
-## Additional options
+# Additional options
 
 There are other parameters that can be changed when executing TransPi.  
 ```
