@@ -4,8 +4,8 @@
     * [Downloading TransPi](#Downloading-TransPi)
     * [Installation and configuration](#Installation-and-configuration)
 * [Running TransPi](#Running-TransPi)
-    * [Running --all](#Running --all)
+    * [Full analysis](#Full-analysis)
     * [Results](#Results)
-    * [TransPi (individual analyses)](#TransPi-(individual-analyses))
-    * [Additional options](#Additional-options)
+    * [Individual steps](#Individual-steps)
+* [Additional options](#Additional-options)
 
