@@ -131,7 +131,7 @@ nextflow run TransPi.nf --onlyEvi -with-conda ~/anaconda3/envs/TransPi
 ``` 
 
 **NOTES**
-> - TransPi looks for a directory named `onlyEvi`. It expects one file per sample to perform the reduction. Thos file should have all the assemblies concatenated into one.   
+> - TransPi looks for a directory named `onlyEvi`. It expects one file per sample to perform the reduction. The file should have all the assemblies concatenated into one.   
 > - Can take multiple samples at the same time.
 
 
@@ -147,13 +147,22 @@ nextflow run TransPi.nf --onlyAnn -with-conda ~/anaconda3/envs/TransPi
 ``` 
 
 **NOTES**
+> - TransPi looks for a directory named `onlyAnn`. It expects one file per sample to perform the annotation.   
+> - Can take multiple samples at the same time.
 
 
 ## Additional options
+
+There are other parameters that can be changed when executing TransPi.  
+
+```
+    --outdir     name of output directory. Example: `--outdir Sponges_150`  
+
+    -w or -work        name of working directory. Example: `-work Sponges_work`. Only one dash is needed for `-work` since it is a nextflow function.   
 
 --allBuscos  
 --rescueBusco  
 --shortTransdecoder  
 --outdir Results_DEV   
 -w work_DEV  
-
+```
