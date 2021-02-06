@@ -1,4 +1,4 @@
-# - Installation 
-# - Examples
-# - Errors
-# - Extra
+# Installation 
+# Examples
+### Errors
+# Extra
