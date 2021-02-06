@@ -157,14 +157,34 @@ nextflow run TransPi.nf --onlyAnn -with-conda ~/anaconda3/envs/TransPi
 ## Additional options
 
 There are other parameters that can be changed when executing TransPi.  
-
 ```
+Output options:
+
     --outdir     
         name of output directory. Example: `--outdir Sponges_150`  
         Default "results"
 
     -w, -work        
         name of working directory. Example: `-work Sponges_work`. Only one dash is needed for `-work` since it is a nextflow function.   
+        
+    --tracedir
+        Name for directory to save pipeline trace files
+        Default "pipeline_info"
+
+Additional analyses:
+
+    --filterSpecies
+        Perform psytrans filtering of transcriptome. Requires options `--host` and `--symbiont`
+
+        --host 
+            Host (or similar) protein file.
+
+        --symbiont
+            Symbionts (or similar) protein files
+
+        --psyval
+            Psytrans value to train model
+            Default "160"
 
     --allBuscos  
         Run BUSCO analysis in all assemblies
@@ -172,12 +192,12 @@ There are other parameters that can be changed when executing TransPi.
     --rescueBusco  
         Generate BUSCO distribution analysis
 
+        --minPerc
+            Mininmum percentage of assemblers require for the BUSCO distribution
+            Default ".70"
+
     --shortTransdecoder 
         Run Transdecoder without the homology searches 
-
-    --tracedir
-        Name for directory to save pipeline trace files
-        Default "pipeline_info"
 
     --withSignalP
         Include SignalP for the annotation. Needs manual installation. See CBS tools information below. 
@@ -190,6 +210,29 @@ There are other parameters that can be changed when executing TransPi.
     --withRnammer
         Include Rnammer for the annotation. Needs manual installation. See CBS tools information below. 
         Default "false"
-   
+
+Skip options:
+
+    --skipEvi
+        Skip EvidentialGene run in --onlyAsm option.
+        Default "false"
+
+    --skipQC
+        Skip FastQC step
+        Default "false"
+
+    --skipFilter
+        Skip fastp filtering step
+        Default "false"
+
+    --skipReport
+        Skip generation of final TransPi report
+        Default "false"
+
+Other parameters:
+
+    --minQual
+        Minimum quality score for fastp filtering
+        Default "25"
 
 ```
